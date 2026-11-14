@@ -1,0 +1,15 @@
+{
+  "name": "profile-cards",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Draws a GitHub profile's stats and top languages cards live, as SVG, on Cloudflare Workers.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

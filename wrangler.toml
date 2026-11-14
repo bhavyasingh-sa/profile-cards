@@ -1,0 +1,7 @@
+name = "bhavya-profile-cards"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Only this account is ever drawn, so nobody can use the Worker to burn through the token's quota.
+GITHUB_USER = "bhavyasingh-sa"
