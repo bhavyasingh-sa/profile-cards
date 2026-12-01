@@ -1,11 +1,16 @@
-import { languagesCard, statsCard, summarise, unavailableCard } from "./cards.js";
+import { activityCard, languagesCard, statsCard, summarise, unavailableCard } from "./cards.js";
 
 const QUERY = `
 query($login: String!, $from: DateTime!, $prs: String!, $merged: String!, $issues: String!) {
   user(login: $login) {
     login
     name
-    contributionsCollection(from: $from) { totalCommitContributions }
+    contributionsCollection(from: $from) {
+      totalCommitContributions
+      totalIssueContributions
+      totalPullRequestContributions
+      totalPullRequestReviewContributions
+    }
     repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
       nodes {
         stargazerCount
@@ -30,6 +35,7 @@ const STALE_SECONDS = 86400;
 const CARDS = {
   "/stats.svg": { name: "GitHub Stats", draw: statsCard },
   "/top-langs.svg": { name: "Most Used Languages", draw: languagesCard },
+  "/activity.svg": { name: "Activity Overview", draw: activityCard },
 };
 
 async function fetchData(env) {
@@ -73,7 +79,7 @@ export default {
     const url = new URL(request.url);
     const card = CARDS[url.pathname];
     if (!card) {
-      return new Response("Cards: /stats.svg and /top-langs.svg\n", { status: 404 });
+      return new Response("Cards: /stats.svg, /top-langs.svg and /activity.svg\n", { status: 404 });
     }
     if (request.method !== "GET" && request.method !== "HEAD") {
       return new Response("Method not allowed", { status: 405 });

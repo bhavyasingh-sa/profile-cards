@@ -7,6 +7,11 @@ cache, or asks GitHub and draws the card again. No GitHub Action, no schedule.
 - `/stats.svg`: stars, commits this year, PRs, issues, repositories contributed to, and PRs merged
   into other people's projects.
 - `/top-langs.svg`: the most used languages across the owner's public, non-fork repositories.
+- `/activity.svg`: a four-corner radar of where this year's activity went: code review, commits,
+  issues and pull requests, like the Activity overview on a GitHub profile. Each corner is that
+  kind of work's share of the total, drawn relative to the biggest share, so one busy corner
+  stretches far and the shape fills out as the others grow. The counts are public contributions
+  from 1 January of the current year.
 
 Only the account in `wrangler.toml` (`GITHUB_USER`) is ever drawn, so nobody can use the Worker to
 use up the token's quota.
@@ -41,7 +46,8 @@ Use it in a README:
 
 ```html
 <img src="https://bhavya-profile-cards.<your-name>.workers.dev/stats.svg" alt="GitHub Stats" width="49%" />
-<img src="https://bhavya-profile-cards.<your-name>.workers.dev/top-langs.svg" alt="Top Languages" />
+<img src="https://bhavya-profile-cards.<your-name>.workers.dev/top-langs.svg" alt="Top Languages" width="49%" />
+<img src="https://bhavya-profile-cards.<your-name>.workers.dev/activity.svg" alt="Activity Overview" width="49%" />
 ```
 
 ## Try it on your own computer
@@ -49,7 +55,7 @@ Use it in a README:
 ```bash
 npm install
 echo "GITHUB_TOKEN=$(gh auth token)" > .dev.vars   # local only; the file is git-ignored
-npm run dev                                         # then open http://localhost:8787/stats.svg
+npm run dev                                         # then open http://localhost:8787/stats.svg, /top-langs.svg or /activity.svg
 npm test
 ```
 
